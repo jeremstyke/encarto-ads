@@ -187,8 +187,8 @@ async function parrainage(an: any) {
 // ---------- Diffusion ----------
 async function serve(host: string, n: number, lang: string, f = "") {
   const d = today(); const th = await themesDe(host);
-  const { data } = await sb.from("enc_campagnes").select("id,titre,texte,image,cta,label,sites,themes,exclure,poids,cpc_cents,lang,gratuit,grands,debut,fin,annonceur_id,modele,statut,enc_annonceurs(credit_cents)").eq("actif", true).eq("lang", lang);
-  const ok = (data || []).filter((c: any) => (!f || c.grands !== false) &&
+  const { data } = await sb.from("enc_campagnes").select("id,titre,texte,image,cta,label,sites,themes,exclure,poids,cpc_cents,lang,gratuit,grands,fl_ok,debut,fin,annonceur_id,modele,statut,enc_annonceurs(credit_cents)").eq("actif", true).eq("lang", lang);
+  const ok = (data || []).filter((c: any) => (!f || c.grands !== false) && (f !== "fl" || c.fl_ok !== false) &&
     (c.sites.includes("*") || c.sites.includes(host) || (c.themes || []).some((k: string) => th.includes(k))) && !c.exclure.includes(host) &&
     (!c.debut || c.debut <= d) && (!c.fin || c.fin >= d) &&
     (c.annonceur_id == null || (c.statut === "active" && (c.gratuit || (c.enc_annonceurs?.credit_cents || 0) >= UNITE(c)))));
