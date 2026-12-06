@@ -391,5 +391,6 @@
 "en bas de l\\'écran": "at the bottom of the screen",
 "en haut de l\\'écran": "at the top of the screen",
 "Encart flottant": "Floating ad",
-"Position :": "Position:"
+"Position :": "Position:",
+"Le flottant et le plein écran sont plus visibles : chaque affichage compte double, et vous rapporte donc deux fois plus. Par défaut, le plein écran est activé (1 fois par visite) et le flottant est désactivé. Tout se règle ici à tout moment : le même code suffit sur votre site.": "Floating and full-screen ads are more visible: each impression counts double, so it earns you twice as much. By default, full screen is on (once per visit) and floating is off. Everything is set here at any time: the same code is enough on your site."
 }
