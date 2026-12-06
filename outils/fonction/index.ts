@@ -356,6 +356,7 @@ async function annonceurs(req: Request, a: string, b: any, ip: string) {
 async function edEtat(an: any) {
   const { data: sites } = await sb.from("enc_sites").select("*").eq("compte_id", an.id).order("id");
   const doms = (sites || []).map((x) => x.domaine);
+  if (an.email === ALERTE) doms.push(...MES_SITES.map((x) => x[0])); // 7 déc 2026 (Jeremy) : ses sites comptent dans son solde éditeur, pour tester le parcours complet
   const parH: Record<string, { v: number; c: number; g: number; g30: number }> = {};
   if (doms.length) {
     const depuis = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
