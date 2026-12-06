@@ -12,7 +12,7 @@ const GUMROAD_EN = "https://jeremstyke.gumroad.com/l/porari"; // crédit, versio
 const HOSTS = ["pdfdemarches.fr", "lesoiseauxdujardin.fr", "vieillir-chez-soi.fr", "malistebebe.fr", "malistedemariage.fr", "qui-offre-a-qui.fr", "hoplien.fr", "adresse-temporaire.fr", "jetboxmail.com", "encarto.fr", "encartoads.com", "jeremstyke.github.io"];
 // Thèmes proposés aux annonceurs et sites correspondants
 const THEMES: Record<string, { nom: string; en?: string; sites: string[] }> = {
-  "maison": { nom: "Maison, jardin et logement", en: "Home, garden and housing", sites: ["vieillir-chez-soi.fr", "lesoiseauxdujardin.fr", "diagnostic-logement.fr"] },
+  "maison": { nom: "Maison, jardin et logement", en: "Home, garden and housing", sites: ["vieillir-chez-soi.fr", "lesoiseauxdujardin.fr"] },
   "famille": { nom: "Famille, enfants et fêtes", en: "Family, kids and celebrations", sites: ["malistebebe.fr", "malistedemariage.fr", "qui-offre-a-qui.fr"] },
   "pratique": { nom: "Vie pratique et démarches", en: "Everyday life and paperwork", sites: ["pdfdemarches.fr", "vieillir-chez-soi.fr"] },
   "internet": { nom: "Internet et high-tech", en: "Internet and tech", sites: ["adresse-temporaire.fr", "hoplien.fr", "jetboxmail.com"] },
