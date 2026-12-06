@@ -3,7 +3,7 @@
 **La publicité qui se lit, au milieu des articles.**
 Régie publicitaire en libre-service pour les sites web en français et en anglais.
 
-[Site](https://jeremstyke.github.io/encarto/) · [Nos formats](https://jeremstyke.github.io/encarto/formats/) · [Espace annonceur](https://jeremstyke.github.io/encarto/compte/) · [Espace éditeur](https://jeremstyke.github.io/encarto/editeur/) · [English](#english)
+[Site](https://encartoads.com/) · [Nos formats](https://encartoads.com/formats/) · [Espace annonceur](https://encartoads.com/compte/) · [Espace éditeur](https://encartoads.com/editeur/) · [English](#english)
 
 ---
 
@@ -27,7 +27,7 @@ Une même annonce s'affiche dans 4 formats. L'éditeur choisit ceux qu'il accept
 | Encart flottant | Petite barre en bas ou en haut de l'écran, fermable | Affichage compté double |
 | Plein écran | Entre deux pages, jamais à la première, fermable | Affichage compté double |
 
-Démonstration de chaque format : [jeremstyke.github.io/encarto/formats](https://jeremstyke.github.io/encarto/formats/)
+Démonstration de chaque format : [encartoads.com/formats](https://encartoads.com/formats/)
 
 ## Pour les annonceurs
 
@@ -43,7 +43,7 @@ Démonstration de chaque format : [jeremstyke.github.io/encarto/formats](https:/
 Aucun minimum de taille ni de visites. Collez cette ligne une fois, juste avant `</body>` :
 
 ```html
-<script async src="https://jeremstyke.github.io/encarto/e.js"></script>
+<script async src="https://encartoads.com/e.js"></script>
 ```
 
 Codes facultatifs :
@@ -92,11 +92,11 @@ Le serveur tourne sur Supabase (fonction `encarto`). Aucune clé ni aucun secret
 - **4 formats**: in-article, chosen slot (sidebar...), floating bar (top or bottom) and full screen between pages. Floating and full screen count double.
 
 ```html
-<script async src="https://jeremstyke.github.io/encarto/e.js"></script>
+<script async src="https://encartoads.com/e.js"></script>
 ```
 
-[Website](https://jeremstyke.github.io/encarto/en/) · [Formats](https://jeremstyke.github.io/encarto/en/formats/) · [Advertise](https://jeremstyke.github.io/encarto/en/compte/) · [Publishers](https://jeremstyke.github.io/encarto/en/editeur/)
+[Website](https://encartoads.com/en/) · [Formats](https://encartoads.com/en/formats/) · [Advertise](https://encartoads.com/en/compte/) · [Publishers](https://encartoads.com/en/editeur/)
 
 ---
 
-© Encarto. Tous droits réservés. [Mentions légales](https://jeremstyke.github.io/encarto/mentions-legales/)
+© Encarto. Tous droits réservés. [Mentions légales](https://encartoads.com/mentions-legales/)

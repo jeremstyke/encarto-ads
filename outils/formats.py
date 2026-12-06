@@ -112,21 +112,21 @@ def page(i):
              + bloc("plein-ecran", f("f4t"), f("f4p"), f("f4"), d4, True, voir("pe")))
     lang = (f'<a href="{here_fr}" hreflang="fr" lang="fr"{" class=on" if i == 0 else ""}>FR</a><span class="sep">|</span>'
             f'<a href="{here_en}" hreflang="en" lang="en"{" class=on" if i == 1 else ""}>EN</a>')
-    canon = "https://jeremstyke.github.io/encarto/" + ("formats/" if i == 0 else "en/formats/")
+    canon = "https://encartoads.com/" + ("formats/" if i == 0 else "en/formats/")
     return f"""<!doctype html>
 <html lang="{t('lang')}">
 <head>
 <meta charset="utf-8">
-<script>/* Encarto : langue du visiteur (FR si navigateur en français, sinon EN), choix mémorisé */(function(){{var k='enc_lang',m=location.pathname.match(/^(.*?\\/encarto\\/)(en\\/)?(.*)$/);if(!m)return;var en=!!m[2],fr=m[1]+m[3],enu=m[1]+'en/'+m[3],q=location.search+location.hash;function lier(){{document.querySelectorAll('a[data-l]').forEach(function(a){{var e=a.getAttribute('data-l')==='en';a.href=(e?enu:fr)+q;if(e===en)a.className='on'}})}}document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[hreflang]');if(a)try{{localStorage.setItem(k,a.getAttribute('hreflang'))}}catch(x){{}}}},true);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lier);else lier();try{{if(localStorage.getItem(k)||/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent))return}}catch(x){{return}}var l=((navigator.languages&&navigator.languages[0])||navigator.language||'fr').slice(0,2).toLowerCase();if(l!=='fr'&&!en)location.replace(enu+q);else if(l==='fr'&&en)location.replace(fr+q)}})();</script>
+<script>/* Encarto : langue du visiteur (FR si navigateur en français, sinon EN), choix mémorisé */(function(){{var k='enc_lang',m=location.pathname.match(/^(.*?\\/encarto\\/|\\/)(en\\/)?(.*)$/);if(!m)return;var en=!!m[2],fr=m[1]+m[3],enu=m[1]+'en/'+m[3],q=location.search+location.hash;function lier(){{document.querySelectorAll('a[data-l]').forEach(function(a){{var e=a.getAttribute('data-l')==='en';a.href=(e?enu:fr)+q;if(e===en)a.className='on'}})}}document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[hreflang]');if(a)try{{localStorage.setItem(k,a.getAttribute('hreflang'))}}catch(x){{}}}},true);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lier);else lier();try{{if(localStorage.getItem(k)||/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent))return}}catch(x){{return}}var l=((navigator.languages&&navigator.languages[0])||navigator.language||'fr').slice(0,2).toLowerCase();if(l!=='fr'&&!en)location.replace(enu+q);else if(l==='fr'&&en)location.replace(fr+q)}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{f('title')}</title>
 <meta name="description" content="{html.escape(f('desc'))}">
 <link rel="canonical" href="{canon}">
-<link rel="alternate" hreflang="fr" href="https://jeremstyke.github.io/encarto/formats/">
-<link rel="alternate" hreflang="en" href="https://jeremstyke.github.io/encarto/en/formats/">
+<link rel="alternate" hreflang="fr" href="https://encartoads.com/formats/">
+<link rel="alternate" hreflang="en" href="https://encartoads.com/en/formats/">
 <meta property="og:title" content="{html.escape(f('title'))}">
 <meta property="og:description" content="{html.escape(f('desc'))}">
-<meta property="og:image" content="https://jeremstyke.github.io/encarto/og.png">
+<meta property="og:image" content="https://encartoads.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='6' width='28' height='20' rx='5' fill='%230E7C6B'/%3E%3Crect x='8' y='12' width='16' height='2.5' rx='1.2' fill='%23fff'/%3E%3Crect x='8' y='17.5' width='16' height='2.5' rx='1.2' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -163,7 +163,7 @@ def page(i):
   document.querySelectorAll('[data-voir]').forEach(function(b){{b.onclick=function(){{b.dataset.voir==='fl'?flottant():plein()}}}});
 }})();
 </script>
-<script src="/encarto/ia.js" defer></script>
+<script src="/ia.js" defer></script>
 </body>
 </html>
 """

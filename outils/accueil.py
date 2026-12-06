@@ -2,14 +2,14 @@
 # 6 déc 2026 : refonte « pro » demandée par Jeremy. Lancer : python3 .work/encarto/accueil.py
 import os, html
 
-ROOT = os.path.join(os.path.dirname(__file__), "..", "..", "encarto")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 T = {
  "lang": ("fr", "en"),
  "title": ("Encarto : la publicité native au milieu des articles", "Encarto: native ads inside the articles people read"),
  "desc": ("Encarto, régie publicitaire en libre-service : une annonce claire au milieu des articles, sans pop-up. Annoncez dès 5 €, ou gagnez de l'argent avec votre site.",
           "Encarto, the self-serve ad network: one clear ad in the middle of articles, no pop-ups. Advertise from €5, or earn money with your website."),
- "canon": ("https://jeremstyke.github.io/encarto/", "https://jeremstyke.github.io/encarto/en/"),
+ "canon": ("https://encartoads.com/", "https://encartoads.com/en/"),
  "root": ("", "../"),
  "here": ("./", "./"),
  "other_href": ("en/", "../"), "other_lang": ("en", "fr"), "other": ("English", "Français"),
@@ -202,16 +202,16 @@ def page(i):
 <html lang="{t('lang')}">
 <head>
 <meta charset="utf-8">
-<script>/* Encarto : langue du visiteur (FR si navigateur en français, sinon EN), choix mémorisé */(function(){{var k='enc_lang',m=location.pathname.match(/^(.*?\\/encarto\\/)(en\\/)?(.*)$/);if(!m)return;var en=!!m[2],fr=m[1]+m[3],enu=m[1]+'en/'+m[3],q=location.search+location.hash;function lier(){{document.querySelectorAll('a[data-l]').forEach(function(a){{var e=a.getAttribute('data-l')==='en';a.href=(e?enu:fr)+q;if(e===en)a.className='on'}})}}document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[hreflang]');if(a)try{{localStorage.setItem(k,a.getAttribute('hreflang'))}}catch(x){{}}}},true);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lier);else lier();try{{if(localStorage.getItem(k)||/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent))return}}catch(x){{return}}var l=((navigator.languages&&navigator.languages[0])||navigator.language||'fr').slice(0,2).toLowerCase();if(l!=='fr'&&!en)location.replace(enu+q);else if(l==='fr'&&en)location.replace(fr+q)}})();</script>
+<script>/* Encarto : langue du visiteur (FR si navigateur en français, sinon EN), choix mémorisé */(function(){{var k='enc_lang',m=location.pathname.match(/^(.*?\\/encarto\\/|\\/)(en\\/)?(.*)$/);if(!m)return;var en=!!m[2],fr=m[1]+m[3],enu=m[1]+'en/'+m[3],q=location.search+location.hash;function lier(){{document.querySelectorAll('a[data-l]').forEach(function(a){{var e=a.getAttribute('data-l')==='en';a.href=(e?enu:fr)+q;if(e===en)a.className='on'}})}}document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[hreflang]');if(a)try{{localStorage.setItem(k,a.getAttribute('hreflang'))}}catch(x){{}}}},true);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lier);else lier();try{{if(localStorage.getItem(k)||/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent))return}}catch(x){{return}}var l=((navigator.languages&&navigator.languages[0])||navigator.language||'fr').slice(0,2).toLowerCase();if(l!=='fr'&&!en)location.replace(enu+q);else if(l==='fr'&&en)location.replace(fr+q)}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t('title')}</title>
 <meta name="description" content="{html.escape(t('desc'))}">
 <link rel="canonical" href="{t('canon')}">
-<link rel="alternate" hreflang="fr" href="https://jeremstyke.github.io/encarto/">
-<link rel="alternate" hreflang="en" href="https://jeremstyke.github.io/encarto/en/">
+<link rel="alternate" hreflang="fr" href="https://encartoads.com/">
+<link rel="alternate" hreflang="en" href="https://encartoads.com/en/">
 <meta property="og:title" content="{html.escape(t('title'))}">
 <meta property="og:description" content="{html.escape(t('desc'))}">
-<meta property="og:image" content="https://jeremstyke.github.io/encarto/og.png">
+<meta property="og:image" content="https://encartoads.com/og.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='6' width='28' height='20' rx='5' fill='%230E7C6B'/%3E%3Crect x='8' y='12' width='16' height='2.5' rx='1.2' fill='%23fff'/%3E%3Crect x='8' y='17.5' width='16' height='2.5' rx='1.2' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -305,7 +305,7 @@ def page(i):
   }});
 }})();
 </script>
-<script src="/encarto/ia.js" defer></script>
+<script src="/ia.js" defer></script>
 </body>
 </html>
 """

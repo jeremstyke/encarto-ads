@@ -1,5 +1,6 @@
 import re,json,os
-TR=json.load(open('/tmp/tr.json'))
+TR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'tr.json')))
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 keys=sorted(TR,key=len,reverse=True)
 def js_esc(v): return v.replace("\\'","'").replace("'","\\'")
 def translate(s):
@@ -37,7 +38,7 @@ def fix_espace(s,page):
         s=s.replace("(LN[s.lang]||s.lang)","(LANGN[s.lang]||s.lang)")
         s=s.replace("'Mon site'","'My website'")
     return s
-for page in ('compte','editeur','parrainage','mentions-legales'):  # l'accueil est généré par .work/encarto/accueil.py
+for page in ('compte','editeur','parrainage','mentions-legales'):  # l'accueil et les formats sont générés par outils/accueil.py et outils/formats.py
     src='index.html' if page=='index' else page+'/index.html'
     s=open(src).read()
     s=translate(s)

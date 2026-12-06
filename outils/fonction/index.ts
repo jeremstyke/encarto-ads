@@ -6,10 +6,10 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-const PAGE = "https://jeremstyke.github.io/encarto/";
+const PAGE = "https://encartoads.com/";
 const GUMROAD = "https://jeremstyke.gumroad.com/l/vxxirw"; // crédit, version française
 const GUMROAD_EN = "https://jeremstyke.gumroad.com/l/porari"; // crédit, version anglaise
-const HOSTS = ["pdfdemarches.fr", "lesoiseauxdujardin.fr", "vieillir-chez-soi.fr", "malistebebe.fr", "malistedemariage.fr", "qui-offre-a-qui.fr", "diagnostic-logement.fr", "hoplien.fr", "adresse-temporaire.fr", "jetboxmail.com", "encarto.fr", "jeremstyke.github.io"];
+const HOSTS = ["pdfdemarches.fr", "lesoiseauxdujardin.fr", "vieillir-chez-soi.fr", "malistebebe.fr", "malistedemariage.fr", "qui-offre-a-qui.fr", "diagnostic-logement.fr", "hoplien.fr", "adresse-temporaire.fr", "jetboxmail.com", "encarto.fr", "encartoads.com", "jeremstyke.github.io"];
 // Thèmes proposés aux annonceurs et sites correspondants
 const THEMES: Record<string, { nom: string; en?: string; sites: string[] }> = {
   "maison": { nom: "Maison, jardin et logement", en: "Home, garden and housing", sites: ["vieillir-chez-soi.fr", "lesoiseauxdujardin.fr", "diagnostic-logement.fr"] },

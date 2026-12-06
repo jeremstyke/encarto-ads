@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>/* Encarto : langue du visiteur (FR si navigateur en français, sinon EN), choix mémorisé */(function(){var k='enc_lang',m=location.pathname.match(/^(.*?\/encarto\/)(en\/)?(.*)$/);if(!m)return;var en=!!m[2],fr=m[1]+m[3],enu=m[1]+'en/'+m[3],q=location.search+location.hash;function lier(){document.querySelectorAll('a[data-l]').forEach(function(a){var e=a.getAttribute('data-l')==='en';a.href=(e?enu:fr)+q;if(e===en)a.className='on'})}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a)try{localStorage.setItem(k,a.getAttribute('hreflang'))}catch(x){}},true);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lier);else lier();try{if(localStorage.getItem(k)||/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent))return}catch(x){return}var l=((navigator.languages&&navigator.languages[0])||navigator.language||'fr').slice(0,2).toLowerCase();if(l!=='fr'&&!en)location.replace(enu+q);else if(l==='fr'&&en)location.replace(fr+q)})();</script>
+<script>/* Encarto : langue du visiteur (FR si navigateur en français, sinon EN), choix mémorisé */(function(){var k='enc_lang',m=location.pathname.match(/^(.*?\/encarto\/|\/)(en\/)?(.*)$/);if(!m)return;var en=!!m[2],fr=m[1]+m[3],enu=m[1]+'en/'+m[3],q=location.search+location.hash;function lier(){document.querySelectorAll('a[data-l]').forEach(function(a){var e=a.getAttribute('data-l')==='en';a.href=(e?enu:fr)+q;if(e===en)a.className='on'})}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a)try{localStorage.setItem(k,a.getAttribute('hreflang'))}catch(x){}},true);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lier);else lier();try{if(localStorage.getItem(k)||/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent))return}catch(x){return}var l=((navigator.languages&&navigator.languages[0])||navigator.language||'fr').slice(0,2).toLowerCase();if(l!=='fr'&&!en)location.replace(enu+q);else if(l==='fr'&&en)location.replace(fr+q)})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My publisher dashboard: Encarto</title>
 <meta name="robots" content="noindex">
@@ -130,7 +130,7 @@ label.nb,label.fq{white-space:nowrap}label.nb select,label.fq select{flex:1;min-
 <h2>Your code to paste</h2>
 <div class="box">
 <p style="margin-top:0">Paste this line once on your website, just before &lt;/body&gt; (or in your WordPress theme footer). Ads place themselves in your articles, 3 per page at most, and only once your website is approved.</p>
-<code class="code" id="code">&lt;script async src="https://jeremstyke.github.io/encarto/e.js"&gt;&lt;/script&gt;</code>
+<code class="code" id="code">&lt;script async src="https://encartoads.com/e.js"&gt;&lt;/script&gt;</code>
 <p style="margin:10px 0 0"><button class="btn alt petit" id="copier">Copy the code</button> <span class="msg" id="m-copie" role="status" aria-live="polite"></span></p>
 <h3 style="font-size:16px;margin:22px 0 6px">Choose the placement yourself (optional)</h3>
 <p style="margin:0 0 8px">Prefer to decide where the ad shows? Paste this line where you want it: in an article, in the sidebar, under a tool, at the bottom of the page... The ad adapts to the width of the slot. You can add up to 3 per page.</p>
@@ -188,7 +188,7 @@ function codes(deja){
     if(aide){var a=el('p','',aide);a.style.cssText='margin:0 0 6px;font-size:14px;color:var(--muted)';d.appendChild(a)}
     var c=el('code','code',code);d.appendChild(c);var b=el('button','btn alt petit','Copy');b.type='button';b.style.marginTop='6px';
     b.onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(function(){b.textContent='Copied'},function(){b.textContent='Select and copy it by hand'})};d.appendChild(b)}
-  ligne('1. The Encarto code',deja?'Already installed on this site: nothing to do.':'Paste it once, just before </body> (or in your WordPress theme footer). It covers every format.','<script async src="https://jeremstyke.github.io/encarto/e.js"></'+'script>');
+  ligne('1. The Encarto code',deja?'Already installed on this site: nothing to do.':'Paste it once, just before </body> (or in your WordPress theme footer). It covers every format.','<script async src="https://encartoads.com/e.js"></'+'script>');
   ligne('2. A slot (optional)','Paste it where you want an ad: article, sidebar, under a tool... Up to 3 per page.','<div data-encarto-place></div>');
   ligne('3. Turn Encarto off on a page (optional)','Paste it on a page where you want no ads.','<div data-encarto="off"></div>');
   return d}
@@ -269,10 +269,10 @@ function charger(){return api('ed_etat').then(function(r){if(r.ok)afficher(r.ed)
 $('f-site').addEventListener('submit',function(e){e.preventDefault();var f=this,b=f.querySelector('button');b.disabled=true;api('ed_site',{domaine:f.domaine.value,theme:f.theme.value,lang:f.lang.value,nb:f.nb.value}).then(function(r){b.disabled=false;if(r.ok){f.domaine.value='';afficher(r.ed);msg('m-site','Website submitted. We\'ll check it and let you know by email.',true)}else msg('m-site',err(r))})});
 $('f-pp').addEventListener('submit',function(e){e.preventDefault();api('ed_paypal',{paypal:this.paypal.value}).then(function(r){msg('m-pp',r.ok?'Saved.':err(r),r.ok);if(r.ok)afficher(r.ed)})});
 $('retrait').onclick=function(){var b=this;b.disabled=true;api('ed_retrait').then(function(r){if(r.ok){afficher(r.ed);msg('m-ret','Request sent. The payment will reach your PayPal within a few days.',true)}else{b.disabled=false;msg('m-ret',err(r))}})};
-$('copier').onclick=function(){var t='<script async src="https://jeremstyke.github.io/encarto/e.js"></'+'script>';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){msg('m-copie','Copied.',true)},function(){msg('m-copie','Select the code and copy it manually.')})};
+$('copier').onclick=function(){var t='<script async src="https://encartoads.com/e.js"></'+'script>';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){msg('m-copie','Copied.',true)},function(){msg('m-copie','Select the code and copy it manually.')})};
 if(tok)charger();else vue('login');
 })();
 </script>
-<script src="/encarto/ia.js" defer></script>
+<script src="/ia.js" defer></script>
 </body>
 </html>

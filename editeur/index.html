@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<script>/* Encarto : langue du visiteur (FR si navigateur en français, sinon EN), choix mémorisé */(function(){var k='enc_lang',m=location.pathname.match(/^(.*?\/encarto\/)(en\/)?(.*)$/);if(!m)return;var en=!!m[2],fr=m[1]+m[3],enu=m[1]+'en/'+m[3],q=location.search+location.hash;function lier(){document.querySelectorAll('a[data-l]').forEach(function(a){var e=a.getAttribute('data-l')==='en';a.href=(e?enu:fr)+q;if(e===en)a.className='on'})}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a)try{localStorage.setItem(k,a.getAttribute('hreflang'))}catch(x){}},true);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lier);else lier();try{if(localStorage.getItem(k)||/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent))return}catch(x){return}var l=((navigator.languages&&navigator.languages[0])||navigator.language||'fr').slice(0,2).toLowerCase();if(l!=='fr'&&!en)location.replace(enu+q);else if(l==='fr'&&en)location.replace(fr+q)})();</script>
+<script>/* Encarto : langue du visiteur (FR si navigateur en français, sinon EN), choix mémorisé */(function(){var k='enc_lang',m=location.pathname.match(/^(.*?\/encarto\/|\/)(en\/)?(.*)$/);if(!m)return;var en=!!m[2],fr=m[1]+m[3],enu=m[1]+'en/'+m[3],q=location.search+location.hash;function lier(){document.querySelectorAll('a[data-l]').forEach(function(a){var e=a.getAttribute('data-l')==='en';a.href=(e?enu:fr)+q;if(e===en)a.className='on'})}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a)try{localStorage.setItem(k,a.getAttribute('hreflang'))}catch(x){}},true);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lier);else lier();try{if(localStorage.getItem(k)||/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent))return}catch(x){return}var l=((navigator.languages&&navigator.languages[0])||navigator.language||'fr').slice(0,2).toLowerCase();if(l!=='fr'&&!en)location.replace(enu+q);else if(l==='fr'&&en)location.replace(fr+q)})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mon espace éditeur : Encarto</title>
 <meta name="robots" content="noindex">
@@ -130,7 +130,7 @@ label.nb,label.fq{white-space:nowrap}label.nb select,label.fq select{flex:1;min-
 <h2>Votre code à coller</h2>
 <div class="box">
 <p style="margin-top:0">Collez cette ligne une fois sur votre site, juste avant &lt;/body&gt; (ou dans le pied de page de votre thème WordPress). Les encarts se placent tout seuls dans vos articles, 3 au maximum par page, et seulement quand votre site est validé.</p>
-<code class="code" id="code">&lt;script async src="https://jeremstyke.github.io/encarto/e.js"&gt;&lt;/script&gt;</code>
+<code class="code" id="code">&lt;script async src="https://encartoads.com/e.js"&gt;&lt;/script&gt;</code>
 <p style="margin:10px 0 0"><button class="btn alt petit" id="copier">Copier le code</button> <span class="msg" id="m-copie" role="status" aria-live="polite"></span></p>
 <h3 style="font-size:16px;margin:22px 0 6px">Choisir vous-même l'emplacement (facultatif)</h3>
 <p style="margin:0 0 8px">Vous préférez décider où s'affiche l'annonce ? Collez cette ligne à l'endroit voulu : dans un article, dans la barre latérale, sous un outil, en bas de page... L'encart s'adapte à la largeur de l'emplacement. Vous pouvez en mettre jusqu'à 3 par page.</p>
@@ -187,7 +187,7 @@ function codes(deja){
     if(aide){var a=el('p','',aide);a.style.cssText='margin:0 0 6px;font-size:14px;color:var(--muted)';d.appendChild(a)}
     var c=el('code','code',code);d.appendChild(c);var b=el('button','btn alt petit','Copier');b.type='button';b.style.marginTop='6px';
     b.onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(function(){b.textContent='Copié'},function(){b.textContent='Sélectionnez et copiez à la main'})};d.appendChild(b)}
-  ligne('1. Le code Encarto',deja?'Déjà installé sur ce site : rien à faire.':'À coller une seule fois, juste avant </body> (ou dans le pied de page de votre thème WordPress). Il suffit pour tous les formats.','<script async src="https://jeremstyke.github.io/encarto/e.js"></'+'script>');
+  ligne('1. Le code Encarto',deja?'Déjà installé sur ce site : rien à faire.':'À coller une seule fois, juste avant </body> (ou dans le pied de page de votre thème WordPress). Il suffit pour tous les formats.','<script async src="https://encartoads.com/e.js"></'+'script>');
   ligne('2. Un emplacement (facultatif)','À coller là où vous voulez un encart : article, barre latérale, sous un outil... Jusqu\'à 3 par page.','<div data-encarto-place></div>');
   ligne('3. Désactiver Encarto sur une page (facultatif)','À coller sur une page où vous ne voulez aucune annonce.','<div data-encarto="off"></div>');
   return d}
@@ -268,10 +268,10 @@ function charger(){return api('ed_etat').then(function(r){if(r.ok)afficher(r.ed)
 $('f-site').addEventListener('submit',function(e){e.preventDefault();var f=this,b=f.querySelector('button');b.disabled=true;api('ed_site',{domaine:f.domaine.value,theme:f.theme.value,lang:f.lang.value,nb:f.nb.value}).then(function(r){b.disabled=false;if(r.ok){f.domaine.value='';afficher(r.ed);msg('m-site','Site envoyé. On le vérifie et on vous prévient par e-mail.',true)}else msg('m-site',err(r))})});
 $('f-pp').addEventListener('submit',function(e){e.preventDefault();api('ed_paypal',{paypal:this.paypal.value}).then(function(r){msg('m-pp',r.ok?'Enregistré.':err(r),r.ok);if(r.ok)afficher(r.ed)})});
 $('retrait').onclick=function(){var b=this;b.disabled=true;api('ed_retrait').then(function(r){if(r.ok){afficher(r.ed);msg('m-ret','Demande envoyée. Le paiement arrive sur votre PayPal sous quelques jours.',true)}else{b.disabled=false;msg('m-ret',err(r))}})};
-$('copier').onclick=function(){var t='<script async src="https://jeremstyke.github.io/encarto/e.js"></'+'script>';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){msg('m-copie','Copié.',true)},function(){msg('m-copie','Sélectionnez le code et copiez-le à la main.')})};
+$('copier').onclick=function(){var t='<script async src="https://encartoads.com/e.js"></'+'script>';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){msg('m-copie','Copié.',true)},function(){msg('m-copie','Sélectionnez le code et copiez-le à la main.')})};
 if(tok)charger();else vue('login');
 })();
 </script>
-<script src="/encarto/ia.js" defer></script>
+<script src="/ia.js" defer></script>
 </body>
 </html>
