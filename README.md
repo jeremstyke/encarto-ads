@@ -1,6 +1,6 @@
 # Encarto
 
-**La publicité qui se lit, au milieu des articles.**
+**La publicité qui se lit, sur des sites qu'on lit vraiment.**
 Régie publicitaire en libre-service pour les sites web en français et en anglais.
 
 [Site](https://encartoads.com/) · [Nos formats](https://encartoads.com/formats/) · [Espace annonceur](https://encartoads.com/compte/) · [Espace éditeur](https://encartoads.com/editeur/) · [English](#english)
