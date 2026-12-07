@@ -1,3 +1,7 @@
+# Encarto : FERMÉ le 7 décembre 2026
+
+Décision de Jeremy : Encarto est fermé. Toutes les pages redirigent vers https://pdfdemarches.fr/?src=encarto, e.js et ia.js ne font plus rien. Le code reste dans outils/ pour mémoire.
+
 # Encarto
 
 **La publicité qui se lit, sur des sites qu'on lit vraiment.**

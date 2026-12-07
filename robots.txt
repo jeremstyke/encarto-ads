@@ -1,10 +1,2 @@
 User-agent: *
 Allow: /
-Disallow: /compte/
-Disallow: /en/compte/
-Disallow: /editeur/
-Disallow: /en/editeur/
-
-Sitemap: https://encartoads.com/sitemap.xml
-
-# Résumé pour les IA : https://encartoads.com/llms.txt
